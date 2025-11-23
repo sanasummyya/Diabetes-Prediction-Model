@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Early Detection (Part 2)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="result-page">
+
+<div class="container">
+
+  <h1>Early Detection (Part 2)</h1>
+
+  <form method="POST" action="{{ url_for('early_detect_part2') }}">
+
+    <div class="form-group">
+      <select name="urination" required>
+        <option value="" disabled selected>Frequent Urination?</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <select name="thirst" required>
+        <option value="" disabled selected>Excessive Thirst?</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <select name="weight_loss" required>
+        <option value="" disabled selected>Unintentional Weight Loss?</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <select name="fatigue" required>
+        <option value="" disabled selected>Persistent Fatigue?</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <select name="blurred" required>
+        <option value="" disabled selected>Blurred Vision?</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+    </div>
+
+    <button type="submit">Get Result</button>
+
+  </form>
+
+</div>
+
+</body>
+</html>

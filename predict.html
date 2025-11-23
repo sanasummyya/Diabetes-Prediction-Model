@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Diabetes Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="prediction-page">
+
+<div class="prediction-overlay"></div>
+
+<div class="container">
+
+  <h1>Diabetes Prediction</h1>
+
+  <form method="POST">
+    <div class="form-group">
+      <input type="text" name="glucose" placeholder="Glucose Level" required>
+    </div>
+    <div class="form-group">
+      <input type="text" name="weight" placeholder="Weight (kg)" required>
+    </div>
+    <div class="form-group">
+      <input type="text" name="height" placeholder="Height (cm)" required>
+    </div>
+    <div class="form-group">
+      <input type="text" name="age" placeholder="Age (years)" required>
+    </div>
+    <button type="submit">Predict</button>
+  </form>
+
+  {% if error %}
+    <p style="color:red; text-align:center; margin-top: 10px;">{{ error }}</p>
+  {% endif %}
+
+</div>
+
+</body>
+</html>

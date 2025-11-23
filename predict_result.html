@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Prediction Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="result-page">
+
+<div class="container">
+  <h1>Prediction Result</h1>
+  <h3>{{ result }}</h3>
+
+  {% if bmi %}
+  <p>Your BMI: <strong>{{ bmi }}</strong></p>
+  {% endif %}
+
+  {% if result == 'Diabetic' %}
+    <img src="{{ url_for('static', filename='images/diabetic_notice.jpeg') }}" class="result-img">
+  {% else %}
+    <img src="{{ url_for('static', filename='images/not_diabetic.jpeg') }}" class="result-img">
+  {% endif %}
+
+  <div class="button-group">
+    <a href="{{ url_for('choice') }}"><button>Back to Options</button></a>
+    <a href="{{ url_for('logout') }}"><button>Logout</button></a>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="register-page">
+
+<div class="container">
+
+  <img src="{{ url_for('static', filename='images/profile_icon.jpeg') }}" 
+       alt="Profile Icon" class="profile-icon">
+
+  <h1>Register</h1>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <!-- Registration Form -->
+  <form method="POST" enctype="multipart/form-data">
+
+    <input type="text" name="first_name" placeholder="First Name" required>
+    <input type="text" name="last_name" placeholder="Last Name" required>
+    <input type="email" name="email" placeholder="Email (Username)" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+
+    <label style="margin-top: 10px; display: block; font-weight: bold;">
+      Upload Profile Picture (optional):
+    </label>
+    <input type="file" name="profile_pic" accept="image/*" style="margin-bottom: 15px;">
+
+    <button type="submit">Register</button>
+  </form>
+
+  <p style="text-align:center; margin-top:15px;">
+    Already have an account? <a href="{{ url_for('login') }}">Login here</a>
+  </p>
+
+</div>
+
+</body>
+</html>

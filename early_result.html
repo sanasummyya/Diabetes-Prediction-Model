@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Health Risk Analysis</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="result-page">
+
+<div class="container">
+
+  <h1>Your Health Risk Analysis</h1>
+  <h3>{{ message }}</h3>
+
+  {% if message.startswith('⚠️ High Risk') %}
+    <img src="{{ url_for('static', filename='images/highrisk.jpeg') }}" class="result-img">
+  {% elif message.startswith('🟠 Moderate Risk') %}
+    <img src="{{ url_for('static', filename='images/moderaterisk.jpeg') }}" class="result-img">
+  {% elif message.startswith('🟢 Low Risk') %}
+    <img src="{{ url_for('static', filename='images/lowrisk.jpeg') }}" class="result-img">
+  {% endif %}
+
+  {% if advice %}
+    <h4 style="margin-top:20px;">Recommended Health Tips:</h4>
+    <ul>
+      {% for tip in advice %}
+        <li>{{ tip }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>You’re maintaining good habits. Keep it up and stay healthy! 👍</p>
+  {% endif %}
+
+  <div class="button-group" style="margin-top: 25px;">
+    <a href="{{ url_for('choice') }}"><button type="button">Back to Options</button></a>
+    <a href="{{ url_for('logout') }}"><button type="button" style="background-color: #dc3545;">Logout</button></a>
+  </div>
+
+</div>
+
+</body>
+</html>
